@@ -27,7 +27,6 @@ class HomeViewModel(private val itemsRepository: ItemsRepository) : ViewModel() 
             )
 
     fun addItem() {
-        // Adds a dummy item to verify persistence works
         viewModelScope.launch {
             itemsRepository.insertItem(
                 Item(
