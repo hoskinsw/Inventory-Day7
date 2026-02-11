@@ -7,49 +7,14 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.inventory.InventoryApplication
 import com.example.inventory.data.Item
-import com.example.inventory.data.ItemsRepository
+//import com.example.inventory.data.ItemsRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class HomeUiState(val itemList: List<Item> = listOf())
+class HomeViewModel() : ViewModel() {
 
-class HomeViewModel(private val itemsRepository: ItemsRepository) : ViewModel() {
 
-    val homeUiState: StateFlow<HomeUiState> =
-        itemsRepository.getAllItemsStream().map { HomeUiState(it) }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000L),
-                initialValue = HomeUiState()
-            )
-
-    fun addItem() {
-        viewModelScope.launch {
-            itemsRepository.insertItem(
-                Item(
-                    name = "Item ${System.currentTimeMillis()}",
-                    price = 10.0,
-                    quantity = 5
-                )
-            )
-        }
-    }
-
-    fun deleteItem(item: Item) {
-        viewModelScope.launch {
-            itemsRepository.deleteItem(item)
-        }
-    }
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as InventoryApplication)
-                HomeViewModel(application.container.itemsRepository)
-            }
-        }
-    }
 }
